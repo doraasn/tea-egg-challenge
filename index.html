@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶叶蛋大挑战 - 物理绘画保护游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🥚 茶叶蛋大挑战</h1>
+        <p class="subtitle">物理绘画保护游戏 - 画出你的保护罩！</p>
+        
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="game.loadLevel(game.currentLevel)">
+                🔄 重试
+            </button>
+            <button class="btn btn-secondary" onclick="game.undoStroke()">
+                ↩️ 撤销
+            </button>
+            <button class="btn btn-warning" onclick="game.state='levelSelect'">
+                📋 选择关卡
+            </button>
+            <button class="btn btn-danger" onclick="game.togglePause()">
+                ⏸️ 暂停
+            </button>
+        </div>
+        
+        <div class="game-info">
+            <h3>🎮 游戏玩法</h3>
+            <ul>
+                <li>小人躺在床上熟睡，恶魔拿着镰刀来袭</li>
+                <li>在画布上绘制笔迹，保护小人安全</li>
+                <li>笔迹会硬化并具有物理属性</li>
+                <li>镰刀碰到笔迹会被推开或减速</li>
+                <li>小人碰到任何物体都会游戏失败</li>
+                <li>当所有物体静止且小人安全时过关</li>
+            </ul>
+        </div>
+        
+        <div class="game-info">
+            <h3>🎯 操作说明</h3>
+            <ul>
+                <li>🖱️ 鼠标拖动：绘制保护笔迹</li>
+                <li>⌨️ Ctrl+Z：撤销上一笔</li>
+                <li>⌨️ Esc：暂停/继续游戏</li>
+                <li>🎯 用最少的笔迹过关获得更高评价</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>茶叶蛋大挑战 v1.0 | 物理绘画保护游戏</p>
+    </div>
+    
+    <!-- 游戏脚本 -->
+    <script src="js/physics.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
